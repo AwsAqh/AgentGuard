@@ -2,11 +2,11 @@
 
 **Reserve estimated model cost before the provider call. Settle against usage afterward. Block a call when the budget has no headroom.**
 
-AgentGuard is an in-process TypeScript spend guard for AI agents. The core has no runtime dependencies and needs no proxy, database, or API key for its local demo. The source is public at [github.com/AwsAqh/AgentGuard](https://github.com/AwsAqh/AgentGuard). Package releases are published from this repository as `@awsaqh/agentguard-core` on npm.
+AgentGuard is an in-process TypeScript spend guard for AI agents. The core has no runtime dependencies and needs no proxy, database, or API key for its local demo. The source is public at [github.com/AwsAqh/AgentGuard](https://github.com/AwsAqh/AgentGuard). The intended npm package name is `@awsaqh/agentguard-core`; its initial publish is pending npm authentication.
 
 ## Quickstart
 
-Install the public package in an existing Node.js project:
+After the initial npm publish is complete, install the package in an existing Node.js project:
 
 ```sh
 npm install @awsaqh/agentguard-core
