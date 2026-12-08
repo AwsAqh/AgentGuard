@@ -113,7 +113,7 @@ All eight planned stages are implemented. The source repository is now public at
 
 - Created the first commit (`d44196e`) and pushed it to the empty `master` branch of the supplied GitHub repository. GitHub API confirmed the repository visibility is public and `master` is the default branch.
 - Added the project source, docs, tests, CI, and MIT license. Generated `output/` and `tmp/` artifacts are excluded from Git.
-- The npm package remains unpublished and marked private. npm authentication was unavailable, and publishing under `@agentguard/core` still requires confirming account/scope ownership.
+- Prepared `@agentguard/core@0.1.0` for public npm access. Authenticated npm accepted the scope and package during the dry run; final publication is waiting for npm two-factor authentication (`EOTP`). No npm package version is live yet.
 
 ## Real-world scenarios — Complete
 

@@ -1,9 +1,20 @@
 {
 	"name": "@agentguard/core",
 	"version": "0.1.0",
-	"private": true,
+	"private": false,
 	"description": "In-process spend and runaway-loop guard for AI agents",
 	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/AwsAqh/AgentGuard.git"
+	},
+	"homepage": "https://github.com/AwsAqh/AgentGuard#readme",
+	"bugs": {
+		"url": "https://github.com/AwsAqh/AgentGuard/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"files": [
 		"dist",
 		"README.md",
@@ -16,7 +27,7 @@
 		"node": ">=20"
 	},
 	"bin": {
-		"agentguard": "./dist/cli.cjs"
+		"agentguard": "dist/cli.cjs"
 	},
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.js",

@@ -88,4 +88,4 @@
 ## 2026-12-08 — Public source repository
 
 - Publish source at `https://github.com/AwsAqh/AgentGuard` on `master`. Exclude generated `output/` and `tmp/` files from the repository.
-- Keep the npm package private until publishing access to the `@agentguard` scope and the chosen public package name are confirmed. A successful source push does not imply npm publication.
+- Configure `@agentguard/core` for public npm access only after authenticated scope access is accepted. A successful source push or dry run does not imply npm publication; npm two-factor authentication must complete the publish.
