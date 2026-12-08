@@ -97,7 +97,7 @@ Core suite: 35 passed, including all Postgres integration tests against a tempor
 - Added a `BillingProvider` interface and optional Paddle Billing adapter with sandbox/live endpoints, server-owned price IDs, transaction checkout creation, HTTPS checkout URL validation, raw-body HMAC signature verification with timestamp tolerance, and subscription lifecycle mapping.
 - Added a Postgres migration for subscriptions and webhook-event idempotency. Billing routes provide plan metadata, tenant subscription status, checkout-session creation, and a public Paddle webhook endpoint. The whole billing surface returns unavailable when credentials/catalog IDs are absent.
 - Added adapter and API tests for checkout metadata, signature checks, webhook mapping/idempotency, auth scope, and unavailable behavior. Updated Postgres integration setup to include migration 0003.
-- Created a responsive static landing page with the pre-call budget promise, illustrative terminal, copyable local demo command, benefits, capability comparison, FAQ, proposed pricing, and draft Terms/Privacy routes. No GitHub URL is invented; its button is enabled only from a configured verified URL.
+- Created a responsive static landing page with the pre-call budget promise, illustrative terminal, copyable local demo command, benefits, capability comparison, FAQ, proposed pricing, and draft Terms/Privacy routes. Its GitHub button still needs the verified URL configured at deployment.
 - Pricing ($29 Pro, $99 Team, proposed Free limits) is explicitly unvalidated. Signup, tenant provisioning, entitlement enforcement, and checkout are not implemented on the landing page. Paddle checkout requires operator-owned credentials, price IDs, default payment link, and approved checkout domain. Legal pages remain drafts with unresolved entity/contact/jurisdiction and policy review fields.
 - Root README, landing README, lint scope, CI build, decisions, and this progress record describe feature boundaries. No credentials, catalog, external account, or live service were configured.
 
@@ -107,7 +107,13 @@ On Node 24.14.1 with a disposable PostgreSQL 17 container: all 42 tests passed, 
 
 ### Next step
 
-All eight planned stages are implemented. Before a public launch, confirm the canonical repository URL and business identity, review and finalize legal terms, validate pricing and entitlements, complete hosted tenant/signup management, configure Paddle sandbox products and payment link, and run a sandbox purchase/webhook lifecycle test. Keep live billing disabled until those operator-owned launch prerequisites are completed.
+All eight planned stages are implemented. The source repository is now public at https://github.com/AwsAqh/AgentGuard. Remaining launch work includes confirming npm package scope ownership and publishing access, reviewing legal terms and business identity, validating pricing and entitlements, completing hosted tenant/signup management, configuring Paddle sandbox products and payment link, and running a sandbox purchase/webhook lifecycle test. Keep live billing disabled until those operator-owned launch prerequisites are completed.
+
+## Public source publication — 2026-12-08
+
+- Created the first commit (`d44196e`) and pushed it to the empty `master` branch of the supplied GitHub repository. GitHub API confirmed the repository visibility is public and `master` is the default branch.
+- Added the project source, docs, tests, CI, and MIT license. Generated `output/` and `tmp/` artifacts are excluded from Git.
+- The npm package remains unpublished and marked private. npm authentication was unavailable, and publishing under `@agentguard/core` still requires confirming account/scope ownership.
 
 ## Real-world scenarios — Complete
 

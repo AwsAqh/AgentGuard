@@ -84,3 +84,8 @@
 - Explain the distinction between pre-call reservation and post-call settlement. Reservations prevent simultaneous calls from all consuming the same known headroom; provider calls that exceed estimates can still overshoot because completed charges cannot be reversed.
 - Present `LoopDetector` as opt-in because callers must invoke it before model/tool attempts; do not imply the SDK proxy automatically installs loop checks into arbitrary agent frameworks.
 - Treat developer interviews, bill comparisons, framework coverage, and the proposed in-process integration niche as validation work, not proven differentiation. Gateway budgets and other Node pre-call guard packages already exist.
+
+## 2026-12-08 — Public source repository
+
+- Publish source at `https://github.com/AwsAqh/AgentGuard` on `master`. Exclude generated `output/` and `tmp/` files from the repository.
+- Keep the npm package private until publishing access to the `@agentguard` scope and the chosen public package name are confirmed. A successful source push does not imply npm publication.
