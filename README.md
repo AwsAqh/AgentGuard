@@ -22,6 +22,45 @@ npm run demo
 
 The demo uses a fake provider and no credentials. It admits three estimated $0.004 calls against a $0.01 run budget, settles $0.003 per call, and blocks the next request before the provider method is invoked.
 
+### Figure 1 — What happens around each model request
+
+```mermaid
+flowchart LR
+    A["Agent prepares a model request"] --> B["Estimate input and output cost"]
+    B --> C["Reserve against every matching budget"]
+    C --> D{"Enough headroom?"}
+    D -- "No" --> E["Block before provider call"]
+    D -- "Yes" --> F["Call model provider"]
+    F --> G["Read reported token usage"]
+    G --> H["Settle reservation to actual cost"]
+    F -. "Error or missing usage" .-> I["Keep full reservation"]
+```
+
+### Figure 2 — Why the demo allows three calls
+
+The estimate is $0.004 per call. Each fake response reports $0.003 actual cost, so unused reserved headroom is released after settlement.
+
+```mermaid
+flowchart LR
+    A["Run cap: $0.010"] --> B["Call 1: reserve $0.004<br/>settle $0.003<br/>spent $0.003"]
+    B --> C["Call 2: reserve $0.004<br/>settle $0.003<br/>spent $0.006"]
+    C --> D["Call 3: reserve $0.004<br/>settle $0.003<br/>spent $0.009"]
+    D --> E["Call 4: $0.009 + $0.004 = $0.013<br/>Block before provider call"]
+```
+
+### Figure 3 — If actual provider cost is higher than estimated
+
+```mermaid
+flowchart LR
+    A["Budget: $0.010"] --> B["Reserve estimate: $0.003"]
+    B --> C["Send request"]
+    C --> D["Provider reports actual: $0.014"]
+    D --> E["Record $0.014<br/>Budget is exceeded by $0.004"]
+    E --> F["Block later requests"]
+```
+
+The provider charge in Figure 3 has already happened. AgentGuard records the reported overrun and blocks later calls; it cannot undo a completed provider charge. Input token estimates are approximate, and streaming aborts can only react after output chunks arrive. Keep provider-side spending limits as a backstop.
+
 The core API can be exercised directly:
 
 ```js
