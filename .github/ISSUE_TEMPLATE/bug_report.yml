@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible problem in AgentGuard
+title: "bug: "
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: AgentGuard version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal example and expected versus observed behavior. Remove secrets and prompts.
+    validations:
+      required: true
+  - type: textarea
+    id: runtime
+    attributes:
+      label: Runtime details
+      description: Node version, operating system, provider SDK and version.
+    validations:
+      required: true

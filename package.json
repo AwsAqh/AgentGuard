@@ -1,0 +1,57 @@
+{
+	"name": "@agentguard/core",
+	"version": "0.1.0",
+	"private": true,
+	"description": "In-process spend and runaway-loop guard for AI agents",
+	"license": "MIT",
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE",
+		"SECURITY.md",
+		"CHANGELOG.md"
+	],
+	"type": "module",
+	"engines": {
+		"node": ">=20"
+	},
+	"bin": {
+		"agentguard": "./dist/cli.cjs"
+	},
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		}
+	},
+	"scripts": {
+		"build": "tsup src/index.ts src/cli.ts --format esm,cjs --dts --clean",
+		"test": "vitest run",
+		"lint": "biome check package.json src test apps/server/src apps/server/test apps/server/package.json apps/server/drizzle.config.ts apps/dashboard/src apps/dashboard/e2e apps/dashboard/package.json apps/dashboard/vite.config.ts apps/dashboard/playwright.config.ts apps/landing/src apps/landing/package.json apps/landing/vite.config.ts scripts examples vercel-ai-middleware.example.ts",
+		"typecheck": "tsc --noEmit",
+		"prices:check": "node scripts/check-prices.mjs",
+		"demo": "node dist/cli.cjs demo",
+		"init": "node dist/cli.cjs init",
+		"stress": "node dist/cli.cjs stress",
+		"example:openai": "node examples/fake-openai.mjs",
+		"example:anthropic": "node examples/fake-anthropic.mjs",
+		"docs:check": "node scripts/check-readme.mjs",
+		"examples:check": "node scripts/check-examples.mjs",
+		"server:build": "npm --prefix apps/server run build",
+		"changeset": "changeset",
+		"version:packages": "changeset version"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.10",
+		"@changesets/cli": "^2.31.1",
+		"@types/node": "^26.6.11",
+		"fast-check": "^4.3.0",
+		"tsup": "^8.5.0",
+		"typescript": "^5.9.0",
+		"vitest": "^5.1.2"
+	}
+}

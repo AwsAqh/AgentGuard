@@ -1,0 +1,58 @@
+{
+	"updatedAt": "2026-12-07",
+	"sources": {
+		"openai": "https://developers.openai.com/api/docs/pricing",
+		"anthropic": "https://www.anthropic.com/claude-opus-5-5"
+	},
+	"models": {
+		"claude-opus-5-5": {
+			"provider": "anthropic",
+			"input": 8,
+			"cachedInput": 8,
+			"output": 40,
+			"reasoning": 40
+		},
+		"claude-sonnet-5-5": {
+			"provider": "anthropic",
+			"input": 2,
+			"cachedInput": 2,
+			"output": 10,
+			"reasoning": 10
+		},
+		"claude-haiku-5-5": {
+			"provider": "anthropic",
+			"input": 0.5,
+			"cachedInput": 0.5,
+			"output": 2.5,
+			"reasoning": 2.5
+		},
+		"gpt-6.2-astra": {
+			"provider": "openai",
+			"input": 4,
+			"cachedInput": 0.2,
+			"output": 20,
+			"reasoning": 20
+		},
+		"gpt-6.2-sol": {
+			"provider": "openai",
+			"input": 1,
+			"cachedInput": 0.05,
+			"output": 5,
+			"reasoning": 5
+		},
+		"gpt-6.1-terra": {
+			"provider": "openai",
+			"input": 0.5,
+			"cachedInput": 0.025,
+			"output": 2.5,
+			"reasoning": 2.5
+		},
+		"gpt-6-luna": {
+			"provider": "openai",
+			"input": 0.05,
+			"cachedInput": 0.005,
+			"output": 0.25,
+			"reasoning": 0.25
+		}
+	}
+}
