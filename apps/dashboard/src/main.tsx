@@ -1851,7 +1851,7 @@ function SettingsPage(props: PageProps) {
 						</button>
 					</div>
 					<pre>
-						<code>{`import { createAlertNotifier, createCloudReporter, createGuard, GuardEvents, LoopDetector } from "@agentguard/core";\n\n${snippet}`}</code>
+						<code>{`import { createAlertNotifier, createCloudReporter, createGuard, GuardEvents, LoopDetector } from "@awsaqh/agentguard-core";\n\n${snippet}`}</code>
 					</pre>
 					<div className="safe-note">
 						<ShieldCheck size={15} />

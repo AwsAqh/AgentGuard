@@ -15,7 +15,7 @@
 		"db:migrate": "tsx src/migrate.ts"
 	},
 	"dependencies": {
-		"@agentguard/core": "file:../..",
+		"@awsaqh/agentguard-core": "file:../..",
 		"drizzle-orm": "^0.45.1",
 		"express": "^5.1.0",
 		"pg": "^8.16.3",

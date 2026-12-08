@@ -2,9 +2,15 @@
 
 **Reserve estimated model cost before the provider call. Settle against usage afterward. Block a call when the budget has no headroom.**
 
-AgentGuard is an in-process TypeScript spend guard for AI agents. The core has no runtime dependencies and needs no proxy, database, or API key for its local demo. The source is public at [github.com/AwsAqh/AgentGuard](https://github.com/AwsAqh/AgentGuard). Package releases are published from this repository as `@agentguard/core` on npm.
+AgentGuard is an in-process TypeScript spend guard for AI agents. The core has no runtime dependencies and needs no proxy, database, or API key for its local demo. The source is public at [github.com/AwsAqh/AgentGuard](https://github.com/AwsAqh/AgentGuard). Package releases are published from this repository as `@awsaqh/agentguard-core` on npm.
 
 ## Quickstart
+
+Install the public package in an existing Node.js project:
+
+```sh
+npm install @awsaqh/agentguard-core
+```
 
 From this checkout, run:
 
@@ -23,7 +29,7 @@ import {
 	createGuard,
 	isBudgetExceededError,
 	usdToMicroUsd,
-} from "@agentguard/core";
+} from "@awsaqh/agentguard-core";
 
 const guard = createGuard({ budgets: [{ scope: "run", limit: 0.01 }] });
 let completed = 0;
@@ -56,7 +62,7 @@ console.log(
 Run the SDK-shaped fake-provider examples with `npm run example:openai` and `npm run example:anthropic`. Calls nested under `guard.run({ agentId, customerId }, callback)` inherit run identity and tags through AsyncLocalStorage. For app-side Vercel AI SDK middleware, see [vercel-ai-middleware.example.ts](vercel-ai-middleware.example.ts); install `ai` and `@ai-sdk/provider` in your app to use it.
 
 ```js
-import { createGuard, wrapOpenAI } from "@agentguard/core";
+import { createGuard, wrapOpenAI } from "@awsaqh/agentguard-core";
 
 const fakeOpenAI = {
 	chat: {
@@ -94,7 +100,7 @@ import {
 	createGuard,
 	GuardEvents,
 	LoopDetector,
-} from "@agentguard/core";
+} from "@awsaqh/agentguard-core";
 
 const events = new GuardEvents();
 const reporter = createCloudReporter({
@@ -144,7 +150,7 @@ One run of `npm run stress` on Node 24.14.1, Windows x64 (December 7, 2026) admi
 `MemoryStore` is the zero-setup default and loses state when its process exits. Use `FileStore` to retain reservations and spend across restarts on one host:
 
 ```js
-import { createGuard, FileStore } from "@agentguard/core";
+import { createGuard, FileStore } from "@awsaqh/agentguard-core";
 
 const guard = createGuard({
 	budgets: [{ scope: "global", limit: 5, window: "month" }],
@@ -158,7 +164,7 @@ For shared state across hosts, use `RedisStore` with an ioredis-compatible clien
 
 ```ts
 import Redis from "ioredis";
-import { createGuard, RedisStore } from "@agentguard/core";
+import { createGuard, RedisStore } from "@awsaqh/agentguard-core";
 
 const redis = new Redis(process.env.REDIS_URL);
 const guard = createGuard({

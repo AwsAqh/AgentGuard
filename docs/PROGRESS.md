@@ -113,7 +113,7 @@ All eight planned stages are implemented. The source repository is now public at
 
 - Created the first commit (`d44196e`) and pushed it to the empty `master` branch of the supplied GitHub repository. GitHub API confirmed the repository visibility is public and `master` is the default branch.
 - Added the project source, docs, tests, CI, and MIT license. Generated `output/` and `tmp/` artifacts are excluded from Git.
-- Prepared `@agentguard/core@0.1.0` for public npm access. Authenticated npm accepted the scope and package during the dry run; final publication is waiting for npm two-factor authentication (`EOTP`). No npm package version is live yet.
+- Prepared `@awsaqh/agentguard-core@0.1.0` for public npm access under the authenticated user's own scope. Publishing `@agentguard/core` returned 404 because the account does not have access to create packages in the `@agentguard` organization. Final publication is waiting for npm's interactive two-factor/passkey authorization; no npm package version is live yet.
 
 ## Real-world scenarios — Complete
 

@@ -1,4 +1,4 @@
-import type { GuardContext, SpendGuard } from "@agentguard/core";
+import type { GuardContext, SpendGuard } from "@awsaqh/agentguard-core";
 import type {
 	LanguageModelV3Middleware,
 	LanguageModelV3StreamPart,

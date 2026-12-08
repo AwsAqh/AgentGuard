@@ -2,7 +2,7 @@ import {
 	createAlertNotifier,
 	createCloudReporter,
 	GuardEvents,
-} from "@agentguard/core";
+} from "@awsaqh/agentguard-core";
 
 const events = new GuardEvents();
 const mockFetch = async () => new Response(null, { status: 202 });

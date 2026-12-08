@@ -27,7 +27,7 @@
 
 ## 2026-12-07 — Stage 3 CLI, stress suite, and release candidate
 
-- Keep the CLI and adapters in the single `@agentguard/core` package for this candidate. The CLI is exposed as the `agentguard` bin, but the scoped package remains private until the product name and distribution path are resolved.
+- Keep the CLI and adapters in one `@awsaqh/agentguard-core` package. The CLI is exposed as the `agentguard` bin. The original `@agentguard/core` name was not publishable from the user's npm account, so the package uses the user's own npm scope.
 - Implemented `demo`, `init`, and `stress` with fake providers and no network calls. `init` refuses to replace a config unless `--force` is supplied.
 - Stress checks use the in-memory store for 250 parallel calls, a deliberately oversized settlement, and an injected store outage. Process restart/persistence is not measured until Stage 4 provides a persistent store.
 - Report the actual stress outputs and runtime environment in README. Timings are machine-specific; do not turn them into performance guarantees or competitor comparisons.
@@ -88,4 +88,4 @@
 ## 2026-12-08 — Public source repository
 
 - Publish source at `https://github.com/AwsAqh/AgentGuard` on `master`. Exclude generated `output/` and `tmp/` files from the repository.
-- Configure `@agentguard/core` for public npm access only after authenticated scope access is accepted. A successful source push or dry run does not imply npm publication; npm two-factor authentication must complete the publish.
+- Configure `@awsaqh/agentguard-core` for public npm access under the authenticated user's npm scope. A successful dry run does not imply npm publication; npm two-factor authentication must complete the publish.

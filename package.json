@@ -1,5 +1,5 @@
 {
-	"name": "@agentguard/core",
+	"name": "@awsaqh/agentguard-core",
 	"version": "0.1.0",
 	"private": false,
 	"description": "In-process spend and runaway-loop guard for AI agents",

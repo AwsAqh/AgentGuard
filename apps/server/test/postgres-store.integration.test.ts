@@ -7,7 +7,7 @@ import {
 	PostgresStore,
 	type ReserveRequest,
 	usdToMicroUsd,
-} from "@agentguard/core";
+} from "@awsaqh/agentguard-core";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";

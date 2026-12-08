@@ -48,7 +48,7 @@ export async function runDemo(): Promise<void> {
 
 export async function runInit(force: boolean): Promise<void> {
 	const destination = resolve(process.cwd(), "agentguard.config.mjs");
-	const starter = `import { createGuard } from "@agentguard/core";\n\nexport const guard = createGuard({\n  budgets: [\n    { scope: "run", limit: 2, window: "perRun" },\n    { scope: "agent", limit: 25, window: "day" },\n  ],\n  unknownModel: "conservative",\n  failMode: "closed",\n});\n`;
+	const starter = `import { createGuard } from "@awsaqh/agentguard-core";\n\nexport const guard = createGuard({\n  budgets: [\n    { scope: "run", limit: 2, window: "perRun" },\n    { scope: "agent", limit: 25, window: "day" },\n  ],\n  unknownModel: "conservative",\n  failMode: "closed",\n});\n`;
 	try {
 		await writeFile(destination, starter, {
 			encoding: "utf8",
