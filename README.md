@@ -1,4 +1,9 @@
 # AgentGuard
+[▶ Watch the AgentGuard explainer (50 seconds)](https://drive.google.com/file/d/15TSquAAIoWZNGt1362KIFKFagLLIRs2O/view?usp=sharing)
+
+See the request flow, budget check, shared limits, and what happens when actual cost exceeds the estimate.
+
+
 
 **Reserve estimated model cost before the provider call. Settle against usage afterward. Block a call when the budget has no headroom.**
 
