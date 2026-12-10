@@ -1,5 +1,5 @@
 # AgentGuard
-[▶ Watch the AgentGuard explainer (50 seconds)](https://drive.google.com/file/d/15TSquAAIoWZNGt1362KIFKFagLLIRs2O/view?usp=sharing)
+[▶ Watch the AgentGuard explainer (50 seconds)](AgentGuard_explainer_v3.mp4)
 
 See the request flow, budget check, shared limits, and what happens when actual cost exceeds the estimate.
 
